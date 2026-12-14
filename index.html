@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME WORLD</title>
+<style>
+:root {
+  --black:#000;
+  --panel:#111;
+  --panel2:#181818;
+  --white:#fff;
+  --muted:#999;
+  --border:#292929;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.app {min-height:100vh;padding-bottom:85px}
+header {
+  height:65px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  position:sticky;
+  top:0;
+  background:#000;
+  z-index:5;
+}
+.logo {font-size:19px;font-weight:900;letter-spacing:2px}
+.header-actions {display:flex;gap:10px}
+.icon-btn {
+  background:#151515;color:white;border:1px solid var(--border);
+  padding:9px 12px;border-radius:9px;
+}
+main {max-width:1000px;margin:auto;padding:22px 17px}
+h1 {font-size:27px;margin:8px 0}
+h2 {font-size:21px;margin:10px 0}
+p {color:var(--muted);line-height:1.5}
+.small {font-size:12px;color:var(--muted)}
+.page {display:none}
+.page.active {display:block}
+.search {
+  width:100%;background:#111;border:1px solid var(--border);
+  border-radius:12px;padding:15px;color:white;margin:18px 0;
+}
+.tabs {display:flex;gap:8px;overflow-x:auto;margin:15px 0}
+.tab {
+  border:1px solid var(--border);background:#111;color:#aaa;
+  border-radius:30px;padding:9px 15px;white-space:nowrap;
+}
+.tab.active {background:white;color:black;border-color:white}
+.grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+}
+.character {
+  background:#101010;border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+}
+.character img {
+  width:100%;height:175px;object-fit:cover;background:#181818;
+}
+.character-info {padding:12px}
+.character-info h3 {margin:0 0 6px;font-size:16px}
+.character-info p {font-size:12px;margin:0}
+.card-actions {display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.primary {
+  background:white;color:black;border:0;border-radius:9px;
+  padding:12px 16px;font-weight:bold;
+}
+.secondary {
+  background:#151515;color:white;border:1px solid var(--border);
+  border-radius:9px;padding:11px 14px;
+}
+.danger {color:white;background:#292929;border:1px solid #555;border-radius:8px;padding:9px}
+.form {display:flex;flex-direction:column;gap:13px;margin-top:18px}
+.form label {font-size:13px;color:#ccc}
+.form input,.form textarea,.form select {
+  display:block;width:100%;margin-top:7px;
+  background:#111;border:1px solid var(--border);
+  color:white;padding:13px;border-radius:9px;
+}
+.form textarea {min-height:95px;resize:vertical}
+.form select {color:white}
+.empty {
+  border:1px dashed #333;border-radius:15px;
+  padding:35px 18px;text-align:center;margin-top:20px;
+}
+.empty h3 {margin:0 0 8px}
+.empty p {font-size:13px}
+.profile-image {
+  width:115px;height:115px;object-fit:cover;
+  border-radius:50%;background:#181818;
+  border:1px solid #333;
+}
+.chat-layout {display:flex;flex-direction:column;height:calc(100dvh - 160px)}
+.chat-top {
+  padding:12px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.chat-top img {width:45px;height:45px;border-radius:50%;object-fit:cover;background:#222}
+.messages {flex:1;overflow-y:auto;padding:15px 0;display:flex;flex-direction:column;gap:12px}
+.message {
+  max-width:82%;padding:12px 14px;border-radius:14px;
+  background:#171717;align-self:flex-start;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.message.mine {background:#fff;color:#000;align-self:flex-end}
+.chat-compose {display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.chat-compose input {
+  flex:1;min-width:0;background:#111;border:1px solid #333;
+  border-radius:10px;padding:13px;color:white;
+}
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;height:67px;
+  background:#080808;border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;z-index:10;
+}
+.nav-btn {
+  border:0;background:transparent;color:#888;
+  display:flex;flex-direction:column;gap:4px;
+  align-items:center;font-size:11px;padding:8px;
+}
+.nav-btn span:first-child {font-size:19px}
+.nav-btn.active {color:white}
+.dashboard-section {
+  background:#101010;border:1px solid var(--border);
+  padding:15px;border-radius:12px;margin:12px 0;
+}
+.stat-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat {background:#181818;padding:15px;border-radius:10px}
+.stat strong {display:block;font-size:24px;margin-bottom:5px}
+.row {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>* {flex:1}
+.hidden {display:none!important}
+@media(min-width:700px) {
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  main {padding:30px 25px}
+  .character img {height:230px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">ANIME WORLD</div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="showPage('search')">⌕</button>
+    <button class="icon-btn" onclick="showPage('owner')">⚙</button>
+  </div>
+</header>
+
+<main>
+<section id="discover" class="page active">
+  <h1>Discover</h1>
+  <p>Find characters. Create stories. Start conversations.</p>
+  <input class="search" id="discoverSearch" placeholder="Search characters..." oninput="renderCharacters()">
+  <div class="tabs" id="categoryTabs">
+    <button class="tab active" onclick="setCategory('All',this)">All</button>
+    <button class="tab" onclick="setCategory('Anime',this)">Anime</button>
+    <button class="tab" onclick="setCategory('Fantasy',this)">Fantasy</button>
+    <button class="tab" onclick="setCategory('Romance',this)">Romance</button>
+    <button class="tab" onclick="setCategory('Adventure',this)">Adventure</button>
+    <button class="tab" onclick="setCategory('Other',this)">Other</button>
+  </div>
+  <div id="characterGrid" class="grid"></div>
+  <div id="discoverEmpty" class="empty">
+    <h3>No characters yet</h3>
+    <p>There are no published characters. Create one to get started.</p>
+    <button class="primary" onclick="showPage('create')">Create a character</button>
+  </div>
+</section>
+
+<section id="search" class="page">
+  <h1>Search</h1>
+  <input class="search" id="searchInput" placeholder="Search characters..." oninput="renderSearch()">
+  <div id="searchResults" class="grid"></div>
+  <div id="searchEmpty" class="empty">
+    <h3>Find a character</h3>
+    <p>Search by name, category, or description.</p>
+  </div>
+</section>
+
+<section id="chats" class="page">
+  <h1>Your conversations</h1>
+  <div id="chatList"></div>
+  <div id="chatEmpty" class="empty">
+    <h3>No conversations yet</h3>
+    <p>Your conversations will appear here when you start chatting.</p>
+  </div>
+</section>
+
+<section id="favorites" class="page">
+  <h1>Favorites</h1>
+  <div id="favoriteGrid" class="grid"></div>
+  <div id="favoriteEmpty" class="empty">
+    <h3>No favorites yet</h3>
+    <p>Save characters to find them here.</p>
+  </div>
+</section>
+
+<section id="create" class="page">
+  <h1>Character Studio</h1>
+  <p>Create your own character and publish it to the platform.</p>
+  <form class="form" id="characterForm">
+    <label>Character name
+      <input id="charName" maxlength="50" required placeholder="Enter a name">
+    </label>
+    <label>Profile picture
+      <input id="charImage" type="file" accept="image/*">
+    </label>
+    <label>Category
+      <select id="charCategory">
+        <option>Anime</option>
+        <option>Fantasy</option>
+        <option>Romance</option>
+        <option>Adventure</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Short description
+      <textarea id="charDescription" maxlength="500" required placeholder="Describe your character"></textarea>
+    </label>
+    <label>Personality and behavior
+      <textarea id="charPersonality" maxlength="3000" required placeholder="How should this character behave?"></textarea>
+    </label>
+    <label>Background / story
+      <textarea id="charBackground" maxlength="3000" placeholder="Describe the character's background"></textarea>
+    </label>
+    <label>Greeting message
+      <textarea id="charGreeting" maxlength="1000" required placeholder="What does the character say first?"></textarea>
+    </label>
+    <label>Conversation scenario
+      <textarea id="charScenario" maxlength="2000" placeholder="Describe the situation or setting"></textarea>
+    </label>
+    <button class="primary" type="submit">Create character</button>
+  </form>
+</section>
+
+<section id="characterProfile" class="page">
+  <button class="secondary" onclick="showPage('discover')">← Back</button>
+  <div id="profileContent"></div>
+</section>
+
+<section id="chatRoom" class="page">
+  <div class="chat-layout">
+    <div class="chat-top">
+      <button class="secondary" onclick="showPage('chats')">←</button>
+      <img id="chatAvatar" alt="">
+      <div>
+        <strong id="chatTitle">Character</strong>
+        <div class="small">Character conversation</div>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <form class="chat-compose" id="messageForm">
+      <input id="messageInput" placeholder="Write a message..." autocomplete="off" required>
+      <button class="primary">Send</button>
+    </form>
+    <p class="small">AI responses require a connected AI backend.</p>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h1>Your profile</h1>
+  <div class="dashboard-section">
+    <div class="profile-image" style="display:flex;align-items:center;justify-content:center;font-size:40px">○</div>
+    <h2 id="profileName">Guest User</h2>
+    <p>Your ANIME WORLD account.</p>
+    <label class="small">Display name
+      <input id="displayName" class="search" maxlength="40" placeholder="Your display name">
+    </label>
+    <button class="primary" onclick="saveProfile()">Save profile</button>
+  </div>
+  <div class="dashboard-section">
+    <h3>Your activity</h3>
+    <p id="profileStats">0 conversations · 0 favorites</p>
+  </div>
+</section>
+
+<section id="owner" class="page">
+  <h1>Owner Dashboard</h1>
+  <p>Manage your platform and published characters.</p>
+  <div class="dashboard-section">
+    <h3>Owner access</h3>
+    <p class="small">This is a frontend demonstration. Real owner-only security must be enforced by the backend.</p>
+    <label class="small">Owner access code
+      <input id="ownerCode" class="search" type="password" placeholder="Enter your access code">
+    </label>
+    <button class="primary" onclick="unlockOwner()">Open dashboard</button>
+    <p id="ownerStatus" class="small"></p>
+  </div>
+  <div id="ownerControls" class="hidden">
+    <div class="stat-grid">
+      <div class="stat"><strong id="statCharacters">0</strong><span class="small">Characters</span></div>
+      <div class="stat"><strong id="statChats">0</strong><span class="small">Conversations</span></div>
+      <div class="stat"><strong id="statFavorites">0</strong><span class="small">Favorites</span></div>
+      <div class="stat"><strong id="statMessages">0</strong><span class="small">Messages</span></div>
+    </div>
+    <div class="dashboard-section">
+      <h3>Character management</h3>
+      <button class="primary" onclick="showPage('create')">＋ Create character</button>
+      <div id="ownerCharacters"></div>
+    </div>
+    <div class="dashboard-section">
+      <h3>Platform settings</h3>
+      <label class="small">Platform name
+        <input class="search" id="platformName" value="ANIME WORLD">
+      </label>
+      <button class="secondary" onclick="savePlatformSettings()">Save platform settings</button>
+    </div>
+    <div class="dashboard-section">
+      <h3>Data management</h3>
+      <button class="danger" onclick="exportData()">Export local data</button>
+      <button class="danger" onclick="clearAllData()">Delete all local app data</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="discover" onclick="showPage('discover')"><span>⌂</span>Discover</button>
+  <button class="nav-btn" data-page="chats" onclick="showPage('chats')"><span>▤</span>Chats</button>
+  <button class="nav-btn" data-page="create" onclick="showPage('create')"><span>＋</span>Create</button>
+  <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><span>♡</span>Favorites</button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>○</span>Profile</button>
+</nav>
+</div>
+
+<script>
+const DB = {
+  characters: 'aw_characters',
+  chats: 'aw_chats',
+  favorites: 'aw_favorites',
+  profile: 'aw_profile',
+  settings: 'aw_settings'
+};
+
+let characters = load(DB.characters, []);
+let chats = load(DB.chats, {});
+let favorites = load(DB.favorites, []);
+let profile = load(DB.profile, {name:'Guest User'});
+let settings = load(DB.settings, {name:'ANIME WORLD'});
+let currentCharacter = null;
+let currentCategory = 'All';
+let ownerUnlocked = false;
+
+function load(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(e) { return fallback; }
+}
+function save(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+function escapeHTML(value='') {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.page === id)
+  );
+  if(id==='discover') renderCharacters();
+  if(id==='search') renderSearch();
+  if(id==='chats') renderChats();
+  if(id==='favorites') renderFavorites();
+  if(id==='profile') renderProfile();
+  if(id==='owner') renderOwner();
+  window.scrollTo(0,0);
+}
+function setCategory(category, button) {
+  currentCategory = category;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  renderCharacters();
+}
+function imageMarkup(character, className='') {
+  return character.image
+    ? `<img class="${className}" src="${character.image}" alt="${escapeHTML(character.name)}">`
+    : `<div class="${className}" style="background:#181818;display:flex;align-items:center;justify-content:center;color:#777">No image</div>`;
+}
+function characterCard(c) {
+  return `<article class="character" onclick="openCharacter('${c.id}')">
+    ${imageMarkup(c)}
+    <div class="character-info">
+      <h3>${escapeHTML(c.name)}</h3>
+      <p>${escapeHTML(c.description)}</p>
+      <div class="card-actions">
+        <span class="small">${escapeHTML(c.category)}</span>
+        <button class="secondary" onclick="event.stopPropagation();toggleFavorite('${c.id}')">${favorites.includes(c.id)?'♥':'♡'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderCharacters() {
+  const query = (document.getElementById('discoverSearch')?.value || '').toLowerCase();
+  const list = characters.filter(c =>
+    c.published &&
+    (currentCategory==='All'||c.category===currentCategory) &&
+    (c.name.toLowerCase().includes(query)||c.description.toLowerCase().includes(query))
+  );
+  document.getElementById('characterGrid').innerHTML = list.map(characterCard).join('');
+  document.getElementById('discoverEmpty').classList.toggle('hidden',list.length>0);
+}
+function renderSearch() {
+  const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  const list=characters.filter(c=>c.published &&
+    (c.name+' '+c.description+' '+c.category).toLowerCase().includes(q));
+  document.getElementById('searchResults').innerHTML=list.map(characterCard).join('');
+  document.getElementById('searchEmpty').classList.toggle('hidden',q.length>0 && list.length>0);
+}
+function openCharacter(id) {
+  const c=characters.find(x=>x.id===id);
+  if(!c)return;
+  currentCharacter=id;
+  document.getElementById('profileContent').innerHTML=`
+    <div style="margin-top:20px">
+      ${imageMarkup(c,'profile-image')}
+      <h1>${escapeHTML(c.name)}</h1>
+      <p>${escapeHTML(c.description)}</p>
+      <div class="dashboard-section">
+        <p><strong>Category:</strong> ${escapeHTML(c.category)}</p>
+        <p><strong>Background:</strong> ${escapeHTML(c.background||'Not provided')}</p>
+        <p><strong>Scenario:</strong> ${escapeHTML(c.scenario||'Not provided')}</p>
+      </div>
+      <button class="primary" onclick="startChat('${c.id}')">Start chatting</button>
+      <button class="secondary" onclick="toggleFavorite('${c.id}');openCharacter('${c.id}')">${favorites.includes(c.id)?'Remove favorite':'Add to favorites'}</button>
+    </div>`;
+  showPage('characterProfile');
+}
+document.getElementById('characterForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const file=document.getElementById('charImage').files[0];
+  let image='';
+  if(file) {
+    if(!file.type.startsWith('image/')) return alert('Please choose an image file.');
+    if(file.size>500000) return alert('Please use an image smaller than 500 KB for this local prototype.');
+    image=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  const c={
+    id:crypto.randomUUID(),
+    name:document.getElementById('charName').value.trim(),
+    image,
+    category:document.getElementById('charCategory').value,
+    description:document.getElementById('charDescription').value.trim(),
+    personality:document.getElementById('charPersonality').value.trim(),
+    background:document.getElementById('charBackground').value.trim(),
+    greeting:document.getElementById('charGreeting').value.trim(),
+    scenario:document.getElementById('charScenario').value.trim(),
+    published:true,
+    created:Date.now()
+  };
+  characters.push(c);
+  save(DB.characters,characters);
+  e.target.reset();
+  alert('Character created and published on this device.');
+  showPage('discover');
+});
+function toggleFavorite(id) {
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  save(DB.favorites,favorites);
+  renderFavorites();
+  renderCharacters();
+}
+function renderFavorites() {
+  const list=characters.filter(c=>favorites.includes(c.id));
+  document.getElementById('favoriteGrid').innerHTML=list.map(characterCard).join('');
+  document.getElementById('favoriteEmpty').classList.toggle('hidden',list.length>0);
+}
+function startChat(id) {
+  const c=characters.find(x=>x.id===id);
+  if(!c)return;
+  currentCharacter=id;
+  if(!chats[id]) {
+    chats[id]=[{role:'character',text:c.greeting,time:Date.now()}];
+    save(DB.chats,chats);
+  }
+  document.getElementById('chatAvatar').src=c.image||'';
+  document.getElementById('chatTitle').textContent=c.name;
+  renderMessages();
+  showPage('chatRoom');
+}
+function renderMessages() {
+  const list=chats[currentCharacter]||[];
+  document.getElementById('messages').innerHTML=list.map(m=>
+    `<div class="message ${m.role==='user'?'mine':''}">${escapeHTML(m.text)}</div>`
+  ).join('');
+  const box=document.getElementById('messages');
+  box.scrollTop=box.scrollHeight;
+}
+document.getElementById('messageForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=document.getElementById('messageInput');
+  const text=input.value.trim();
+  if(!text||!currentCharacter)return;
+  chats[currentCharacter]=chats[currentCharacter]||[];
+  chats[currentCharacter].push({role:'user',text,time:Date.now()});
+  save(DB.chats,chats);
+  input.value='';
+  renderMessages();
+});
+function renderChats() {
+  const list=Object.keys(chats).filter(id=>characters.some(c=>c.id===id));
+  document.getElementById('chatList').innerHTML=list.map(id=>{
+    const c=characters.find(x=>x.id===id);
+    const messages=chats[id]||[];
+    const last=messages[messages.length-1];
+    return `<div class="dashboard-section" onclick="startChat('${id}')" style="cursor:pointer">
+      <div class="row">
+        <div><strong>${escapeHTML(c.name)}</strong><p>${escapeHTML(last?.text||'Conversation')}</p></div>
+        <span>›</span>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('chatEmpty').classList.toggle('hidden',list.length>0);
+}
+function renderProfile() {
+  document.getElementById('profileName').textContent=profile.name;
+  document.getElementById('displayName').value=profile.name;
+  document.getElementById('profileStats').textContent=
+    Object.keys(chats).length+' conversations · '+favorites.length+' favorites';
+}
+function saveProfile() {
+  profile.name=document.getElementById('displayName').value.trim()||'Guest User';
+  save(DB.profile,profile);
+  renderProfile();
+  alert('Profile saved on this device.');
+}
+function unlockOwner() {
+  // Demo-only gate. Replace with secure server-side owner authentication.
+  const code=document.getElementById('ownerCode').value;
+  if(code==='') {
+    document.getElementById('ownerStatus').textContent='Enter an access code.';
+    return;
+  }
+  ownerUnlocked=true;
+  document.getElementById('ownerStatus').textContent='Demo dashboard unlocked on this device.';
+  document.getElementById('ownerControls').classList.remove('hidden');
+  renderOwner();
+}
+function renderOwner() {
+  if(!ownerUnlocked)return;
+  document.getElementById('statCharacters').textContent=characters.length;
+  document.getElementById('statChats').textContent=Object.keys(chats).length;
+  document.getElementById('statFavorites').textContent=favorites.length;
+  document.getElementById('statMessages').textContent=Object.values(chats).reduce((n,a)=>n+a.length,0);
+  document.getElementById('ownerCharacters').innerHTML=characters.map(c=>`
+    <div class="dashboard-section">
+      <strong>${escapeHTML(c.name)}</strong>
+      <p class="small">${c.published?'Published':'Unpublished'} · ${escapeHTML(c.category)}</p>
+      <div class="row">
+        <button class="secondary" onclick="editCharacter('${c.id}')">Edit</button>
+        <button class="secondary" onclick="togglePublish('${c.id}')">${c.published?'Unpublish':'Publish'}</button>
+        <button class="danger" onclick="deleteCharacter('${c.id}')">Delete</button>
+      </div>
+    </div>`).join('') || '<p>No characters have been created.</p>';
+  document.getElementById('platformName').value=settings.name;
+}
+function togglePublish(id) {
+  const c=characters.find(x=>x.id===id);
+  if(!c)return;
+  c.published=!c.published;
+  save(DB.characters,characters);
+  renderOwner();
+  renderCharacters();
+}
+function deleteCharacter(id) {
+  if(!confirm('Delete this character and its local conversations?'))return;
+  characters=characters.filter(c=>c.id!==id);
+  delete chats[id];
+  favorites=favorites.filter(x=>x!==id);
+  save(DB.characters,characters);
+  save(DB.chats,chats);
+  save(DB.favorites,favorites);
+  renderOwner();
+}
+function editCharacter(id) {
+  const c=characters.find(x=>x.id===id);
+  if(!c)return;
+  const name=prompt('Character name:',c.name);
+  if(name===null)return;
+  const description=prompt('Short description:',c.description);
+  if(description===null)return;
+  const personality=prompt('Personality:',c.personality);
+  if(personality===null)return;
+  c.name=name.trim()||c.name;
+  c.description=description.trim();
+  c.personality=personality.trim();
+  save(DB.characters,characters);
+  renderOwner();
+  renderCharacters();
+}
+function savePlatformSettings() {
+  settings.name=document.getElementById('platformName').value.trim()||'ANIME WORLD';
+  save(DB.settings,settings);
+  document.title=settings.name;
+  document.querySelector('.logo').textContent=settings.name;
+  alert('Platform name saved locally.');
+}
+function exportData() {
+  const data={characters,chats,favorites,profile,settings};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='anime-world-data.json';a.click();
+  URL.revokeObjectURL(url);
+}
+function clearAllData() {
+  if(!confirm('This permanently clears this browser’s local ANIME WORLD data. Continue?'))return;
+  Object.values(DB).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+document.title=settings.name;
+document.querySelector('.logo').textContent=settings.name;
+renderCharacters();
+</script>
+</body>
+</html>
